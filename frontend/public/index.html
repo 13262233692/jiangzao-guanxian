@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DVS 事件流 · 三维时空点云</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="ui">
+    <div id="controls">
+      <label>后端地址 <input id="wsUrl" value="ws://localhost:8765" /></label>
+      <button id="btnConnect">连接</button>
+      <label>文件路径 <input id="filePath" value="" placeholder="/path/to/file.aedat4" style="width:260px" /></label>
+      <button id="btnLoad">加载</button>
+      <button id="btnPause" disabled>暂停</button>
+      <button id="btnResume" disabled>继续</button>
+      <button id="btnStop" disabled>停止</button>
+      <button id="btnClearTracks" disabled>清除追踪</button>
+      <label>播放速度 <input id="speed" type="range" min="0.1" max="5" step="0.1" value="1" /><span id="speedVal">1.0x</span></label>
+      <label>时间窗口 <input id="timeWindow" type="range" min="5000" max="500000" step="5000" value="50000" /><span id="twVal">50ms</span></label>
+    </div>
+    <div id="stats">
+      <span id="statEvents">事件: 0</span>
+      <span id="statFps">FPS: 0</span>
+      <span id="statTracks">追踪: 0</span>
+      <span id="statStatus">状态: 未连接</span>
+    </div>
+    <div id="hint">💡 点击点云画面添加追踪目标</div>
+  </div>
+  <canvas id="glCanvas"></canvas>
+  <script src="app.js"></script>
+</body>
+</html>
